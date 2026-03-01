@@ -1,0 +1,36 @@
+[project]
+name = "semantic-search-platform"
+version = "0.1.0"
+description = "Modular semantic search platform with pluggable vector backends"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Your Name"}]
+
+dependencies = [
+  "endee",
+  "sentence-transformers",
+  "typer>=0.9",
+  "python-dotenv>=1.0",
+  "rich>=13.0"
+]
+
+[project.scripts]
+semantic-search-platform = "semantic_search.cli:app"
+
+[tool.ruff]
+line-length = 100
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/semantic_search"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src/semantic_search",
+  "/README.md",
+  "/pyproject.toml",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
